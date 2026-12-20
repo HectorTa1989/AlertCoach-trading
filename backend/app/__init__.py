@@ -1,0 +1,2 @@
+"""AlertCoach backend package."""
+
