@@ -1,0 +1,38 @@
+import Foundation
+import Purchases
+
+@MainActor
+final class SessionManager: ObservableObject {
+    @Published private(set) var session: Session?
+    @Published var isLoading = false
+    @Published var error: String?
+
+    init() {
+        if let data = KeychainStore.read(account: "session") {
+            session = try? JSONDecoder().decode(Session.self, from: data)
+        }
+    }
+
+    func authenticate(provider: String, identityToken: String) async {
+        isLoading = true
+        error = nil
+        do {
+            let response = try await APIClient.shared.authenticate(provider: provider, token: identityToken)
+            let value = Session(accessToken: response.accessToken, user: response.user)
+            let data = try JSONEncoder().encode(value)
+            try KeychainStore.save(data, account: "session")
+            session = value
+            try? await Purchases.shared.logIn(response.user.id)
+            await PushRegistration.registerPendingToken()
+        } catch {
+            self.error = error.localizedDescription
+        }
+        isLoading = false
+    }
+
+    func signOut() {
+        KeychainStore.delete(account: "session")
+        session = nil
+        Task { try? await Purchases.shared.logOut() }
+    }
+}
