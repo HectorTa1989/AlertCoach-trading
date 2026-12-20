@@ -1,0 +1,67 @@
+[
+  {
+    "id": "login",
+    "expected": "Meet AlertCoach. Sign in, and turn a price alert into a trading plan.",
+    "transcribed": "me to learn coach. Sign in and turn a price alert into a trading plan."
+  },
+  {
+    "id": "pro",
+    "expected": "Free supports three manual alerts. Pro unlocks unlimited alerts, TradingView, no expiry, AI analysis, history, and expectancy statistics.",
+    "transcribed": "free supports three manual alerts. Pro unlocks unlimited alerts. Trading view, no expiry, AI analysis, history, and expectancy statistics."
+  },
+  {
+    "id": "trigger",
+    "expected": "Tap New. Enter a ticker and check its live price. Choose above, below, or crosses. Then set your trigger, source, and expiry.",
+    "transcribed": "Tap New. Enter a ticker and check its live price. Choose above, below or crosses. Then set your tricker, source and expiry."
+  },
+  {
+    "id": "plan",
+    "expected": "Build the plan. Choose long or short, then enter your entry and stop. One and two R targets calculate automatically, and remain editable.",
+    "transcribed": "build the plan. Choose long or short, then enter your entry and stop. One to our targets calculate automatically and remain editable."
+  },
+  {
+    "id": "thesis",
+    "expected": "Choose your strategy and timeframe. Write your thesis and only take if rules. Tap Arm alert to save the complete setup.",
+    "transcribed": "Choose your strategy and time frame. Write your thesis and only take if rules. Tap arm alert to save the complete setup."
+  },
+  {
+    "id": "armed",
+    "expected": "The alert appears under Armed. Open it to review the trigger, prices, thesis, and risk per share.",
+    "transcribed": "The alert appears under armed, open it to review the trigger, prices, thesis and risk per share."
+  },
+  {
+    "id": "webhook",
+    "expected": "For a TradingView alert, copy your private webhook URL. Paste it and the message into TradingView. Test webhook checks the connection and fires a matching armed alert.",
+    "transcribed": "For a Trading View alert, copy your Private Webhook URL, paste it and the message into Trading View. Test Webhook checks the connection and fires a matching arm to alert."
+  },
+  {
+    "id": "fired",
+    "expected": "The push notification opens your alert. Its status changes from Armed to Fired, with your original trading plan ready to review.",
+    "transcribed": "The push notification opens your alert. Its status changes from armed to fired with your original trading plan ready to review."
+  },
+  {
+    "id": "ai",
+    "expected": "Pro prepares an AI assessment: setup quality, recommendation, reasoning, key risk, and any slippage note. Compare it with your own rules before deciding.",
+    "transcribed": "Pro prepares an AI assessment, set of quality, recommendation, reasoning, key risk, and any slippage note. Compare it with your own rules before deciding."
+  },
+  {
+    "id": "taken",
+    "expected": "Tap Took trade. Record the actual entry, exit, and notes, then Save. The alert becomes Logged, with its achieved R multiple.",
+    "transcribed": "TAP took trade, record the actual entry exit and notes then save. The alert becomes logged with its achieved are multiple."
+  },
+  {
+    "id": "skipped",
+    "expected": "For another fired alert, tap Skipped. Add your reason and notes, then Save. The outcome joins your Pro history count.",
+    "transcribed": "for another fire to alert, tap skipped. I do reason and notes then save the outcome joins your pro history count."
+  },
+  {
+    "id": "stats",
+    "expected": "Open Stats for hit rate, trades taken and skipped, win rate, average R, and expectancy. Review skipped reasons and strategy results to improve your process.",
+    "transcribed": "Open stats for hit rate, trades taken and skipped, win rate, average R and expectancy. Review skipped reasons and strategy results to improve your process."
+  },
+  {
+    "id": "end",
+    "expected": "Plan. Trigger. Review. Learn. That is AlertCoach.",
+    "transcribed": "Plan, tricker, review, learn, that is alert coach."
+  }
+]

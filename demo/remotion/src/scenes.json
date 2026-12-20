@@ -1,0 +1,15 @@
+[
+{"id":"login","chapter":"01 / GET STARTED","title":"Plan before the price moves.","min":6,"text":"Meet AlertCoach. Sign in, and turn a price alert into a trading plan."},
+{"id":"pro","chapter":"02 / FREE & PRO","title":"Connect your workflow.","min":10,"text":"Free supports three manual alerts. Pro unlocks unlimited alerts, TradingView, no expiry, AI analysis, history, and expectancy statistics."},
+{"id":"trigger","chapter":"03 / BUILD AN ALERT","title":"Choose your trigger.","min":12,"text":"Tap New. Enter a ticker and check its live price. Choose above, below, or crosses. Then set your trigger, source, and expiry."},
+{"id":"plan","chapter":"03 / BUILD AN ALERT","title":"Define the risk first.","min":10,"text":"Build the plan. Choose long or short, then enter your entry and stop. One and two R targets calculate automatically, and remain editable."},
+{"id":"thesis","chapter":"03 / BUILD AN ALERT","title":"Make your rules explicit.","min":9,"text":"Choose your strategy and timeframe. Write your thesis and only take if rules. Tap Arm alert to save the complete setup."},
+{"id":"armed","chapter":"04 / WATCH THE STATE","title":"Your plan is armed.","min":6,"text":"The alert appears under Armed. Open it to review the trigger, prices, thesis, and risk per share."},
+{"id":"webhook","chapter":"05 / TRADINGVIEW","title":"Test the connection.","min":11,"text":"For a TradingView alert, copy your private webhook URL. Paste it and the message into TradingView. Test webhook checks the connection and fires a matching armed alert."},
+{"id":"fired","chapter":"06 / REVIEW THE ALERT","title":"A trigger becomes a decision.","min":7,"text":"The push notification opens your alert. Its status changes from Armed to Fired, with your original trading plan ready to review."},
+{"id":"ai","chapter":"06 / REVIEW THE ALERT","title":"Review the assessment.","min":10,"text":"Pro prepares an AI assessment: setup quality, recommendation, reasoning, key risk, and any slippage note. Compare it with your own rules before deciding."},
+{"id":"taken","chapter":"07 / LOG THE OUTCOME","title":"Record what happened.","min":10,"text":"Tap Took trade. Record the actual entry, exit, and notes, then Save. The alert becomes Logged, with its achieved R multiple."},
+{"id":"skipped","chapter":"07 / LOG THE OUTCOME","title":"A skipped trade is useful data.","min":9,"text":"For another fired alert, tap Skipped. Add your reason and notes, then Save. The outcome joins your Pro history count."},
+{"id":"stats","chapter":"08 / MEASURE & IMPROVE","title":"Learn from the process.","min":12,"text":"Open Stats for hit rate, trades taken and skipped, win rate, average R, and expectancy. Review skipped reasons and strategy results to improve your process."},
+{"id":"end","chapter":"ALERTCOACH","title":"Trade the plan,\nnot the impulse.","min":5,"text":"Plan. Trigger. Review. Learn. That is AlertCoach."}
+]

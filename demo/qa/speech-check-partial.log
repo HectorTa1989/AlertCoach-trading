@@ -1,0 +1,8 @@
+login: me to learn coach. Sign in and turn a price alert into a trading plan.
+pro: free supports three manual alerts. Pro unlocks unlimited alerts. Trading view, no expiry, AI analysis, history, and expectancy statistics.
+trigger: Tap New. Enter a ticker and check its live price. Choose above, below or crosses. Then set your tricker, source and expiry.
+plan: build the plan. Choose long or short, then enter your entry and stop. One to our targets calculate automatically and remain editable.
+thesis: choose your strategy and time frame. Write your thesis and only take if rules. Tap arm alert to save the complete setup.
+armed: The alert appears under armed, open it to review the trigger, prices, thesis, and risk per share.
+webhook: For a trading view alert, copy your private webhook URL, paste it and the message into trading view. Test webhook checks the connection and fires a matching arm to alert.
+fired: The push notification opens your alert. Its status changes from armed to fired with your original trading plan ready to review.

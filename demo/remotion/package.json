@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@remotion/cli": "^4.0.538",
+    "@types/react": "^19.2.14",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "remotion": "^4.0.538",
+    "typescript": "^5.9.3"
+  },
+  "name": "alertcoach-demo",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.tsx",
+    "render": "node render.cjs",
+    "qa": "node render.cjs --qa"
+  }
+}
