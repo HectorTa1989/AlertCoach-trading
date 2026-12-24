@@ -62,13 +62,19 @@ jobs:
       - name: Archive signed app
         working-directory: ios
         run: |
-          set -o pipefail
+          set +e
           xcodebuild -project AlertCoach.xcodeproj -scheme AlertCoach -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/AlertCoach.xcarchive" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
             DEVELOPMENT_TEAM=A7DMW5P55P \
             API_BASE_URL="$API_BASE_URL" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
             archive 2>&1 | tee "$RUNNER_TEMP/archive.log" | tail -100
+          result=${PIPESTATUS[0]}
+          if [ "$result" -ne 0 ]; then
+            echo 'Archive diagnostics:'
+            grep -n -E 'error:|warning:|Command CompileAssetCatalogVariant failed|ARCHIVE FAILED' "$RUNNER_TEMP/archive.log" | tail -100 || true
+          fi
+          exit "$result"
       - name: Export IPA
         working-directory: ios
         run: |
