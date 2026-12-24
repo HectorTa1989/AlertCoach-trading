@@ -66,9 +66,7 @@ jobs:
           xcodebuild -project AlertCoach.xcodeproj -scheme AlertCoach -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/AlertCoach.xcarchive" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
-            DEVELOPMENT_TEAM=A7DMW5P55P CODE_SIGN_STYLE=Manual \
-            CODE_SIGN_IDENTITY='Apple Distribution' \
-            PROVISIONING_PROFILE_SPECIFIER='AlertCoach App Store GitHub Actions' \
+            DEVELOPMENT_TEAM=A7DMW5P55P \
             API_BASE_URL="$API_BASE_URL" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
             archive 2>&1 | tee "$RUNNER_TEMP/archive.log" | tail -100
       - name: Export IPA
