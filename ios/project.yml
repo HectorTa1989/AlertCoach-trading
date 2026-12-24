@@ -6,15 +6,19 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    DEVELOPMENT_TEAM: "$(DEVELOPMENT_TEAM_ID)"
+    DEVELOPMENT_TEAM: "A7DMW5P55P"
     CODE_SIGN_STYLE: Automatic
     API_BASE_URL: "$(API_BASE_URL)"
-    REVENUECAT_IOS_API_KEY: ""
     GOOGLE_IOS_CLIENT_ID: ""
     GOOGLE_REVERSED_CLIENT_ID: ""
+  configs:
+    Debug:
+      REVENUECAT_IOS_API_KEY: "test_jyuXmiuyshCprwLgJXawJmVEmff"
+    Release:
+      REVENUECAT_IOS_API_KEY: "appl_iGKkREhGSGWEMEhFsEaHBMKRplp"
 packages:
   RevenueCat:
-    url: https://github.com/RevenueCat/purchases-ios.git
+    url: https://github.com/RevenueCat/purchases-ios-spm.git
     from: 5.13.0
   GoogleSignIn:
     url: https://github.com/google/GoogleSignIn-iOS.git

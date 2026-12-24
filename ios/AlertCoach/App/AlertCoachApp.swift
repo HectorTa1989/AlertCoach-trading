@@ -1,5 +1,5 @@
 import GoogleSignIn
-import Purchases
+import RevenueCat
 import SwiftUI
 
 @main
@@ -8,6 +8,7 @@ struct AlertCoachApp: App {
     @StateObject private var session = SessionManager()
     @StateObject private var repository = AlertRepository()
     @StateObject private var router = AppRouter.shared
+    @StateObject private var subscriptions = SubscriptionManager.shared
 
     init() {
         if let key = Bundle.main.object(forInfoDictionaryKey: "REVENUECAT_IOS_API_KEY") as? String,
@@ -23,6 +24,8 @@ struct AlertCoachApp: App {
                 .environmentObject(session)
                 .environmentObject(repository)
                 .environmentObject(router)
+                .environmentObject(subscriptions)
+                .task { await subscriptions.refresh() }
                 .preferredColorScheme(.dark)
                 .tint(Color(red: 0.961, green: 0.620, blue: 0.043))
                 .onOpenURL { url in

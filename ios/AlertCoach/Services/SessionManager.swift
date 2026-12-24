@@ -1,5 +1,5 @@
 import Foundation
-import Purchases
+import RevenueCat
 
 @MainActor
 final class SessionManager: ObservableObject {
@@ -34,5 +34,19 @@ final class SessionManager: ObservableObject {
         KeychainStore.delete(account: "session")
         session = nil
         Task { try? await Purchases.shared.logOut() }
+    }
+
+    func deleteAccount() async {
+        isLoading = true
+        error = nil
+        do {
+            try await APIClient.shared.deleteAccount()
+            KeychainStore.delete(account: "session")
+            session = nil
+            try? await Purchases.shared.logOut()
+        } catch {
+            self.error = error.localizedDescription
+        }
+        isLoading = false
     }
 }

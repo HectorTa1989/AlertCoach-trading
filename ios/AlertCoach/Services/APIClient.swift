@@ -59,6 +59,10 @@ actor APIClient {
         return response.status
     }
 
+    func deleteAccount() async throws {
+        try await executeNoContent(path: "auth/account", method: "DELETE")
+    }
+
     private func request<Response: Decodable>(
         path: String,
         method: String = "GET",
@@ -101,5 +105,22 @@ actor APIClient {
         }
         do { return try decoder.decode(Response.self, from: data) }
         catch { throw APIError.message("Could not decode server response: \(error.localizedDescription)") }
+    }
+
+    private func executeNoContent(path: String, method: String) async throws {
+        guard let url = URL(string: path, relativeTo: baseURL.appendingPathComponent("/")) else { throw APIError.invalidURL }
+        var request = URLRequest(url: url)
+        request.httpMethod = method
+        request.timeoutInterval = 30
+        if let data = KeychainStore.read(account: "session"),
+           let session = try? decoder.decode(Session.self, from: data) {
+            request.setValue("Bearer \(session.accessToken)", forHTTPHeaderField: "Authorization")
+        }
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse else { throw APIError.invalidResponse }
+        guard 200..<300 ~= http.statusCode else {
+            let detail = (try? decoder.decode(ErrorEnvelope.self, from: data).detail) ?? "Request failed (\(http.statusCode))"
+            throw APIError.message(detail)
+        }
     }
 }
