@@ -56,6 +56,13 @@ final class SubscriptionManager: ObservableObject {
         catch { errorMessage = error.localizedDescription }
     }
 
+    func clearForSignOut() {
+        customerInfo = nil
+        offerings = nil
+        isPro = false
+        errorMessage = nil
+    }
+
     private func apply(info: CustomerInfo) {
         customerInfo = info
         isPro = info.entitlements[Self.entitlementID]?.isActive == true

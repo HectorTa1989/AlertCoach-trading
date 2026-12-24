@@ -34,6 +34,7 @@ final class SessionManager: ObservableObject {
     func signOut() {
         KeychainStore.delete(account: "session")
         session = nil
+        SubscriptionManager.shared.clearForSignOut()
         Task { try? await Purchases.shared.logOut() }
     }
 
@@ -44,6 +45,7 @@ final class SessionManager: ObservableObject {
             try await APIClient.shared.deleteAccount()
             KeychainStore.delete(account: "session")
             session = nil
+            SubscriptionManager.shared.clearForSignOut()
             try? await Purchases.shared.logOut()
         } catch {
             self.error = error.localizedDescription
