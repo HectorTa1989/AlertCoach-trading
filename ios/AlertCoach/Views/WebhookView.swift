@@ -50,6 +50,9 @@ struct WebhookView: View {
             }
             .navigationTitle("TradingView webhook")
             .sheet(isPresented: $showingPaywall) { PaywallView(displayCloseButton: true) }
+            .onChange(of: showingPaywall) { _, presented in
+                if !presented { Task { await subscriptions.refresh() } }
+            }
             .alert("Delete account?", isPresented: $showingDeleteConfirmation) {
                 Button("Cancel", role: .cancel) {}
                 Button("Delete", role: .destructive) {

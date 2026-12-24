@@ -2,6 +2,7 @@ import RevenueCatUI
 import SwiftUI
 
 struct StatsView: View {
+    @EnvironmentObject private var subscriptions: SubscriptionManager
     @State private var stats: Stats?
     @State private var loading = true
     @State private var error: String?
@@ -49,6 +50,9 @@ struct StatsView: View {
             .navigationTitle("Alert expectancy")
             .task { await load() }
             .sheet(isPresented: $showingPaywall) { PaywallView(displayCloseButton: true) }
+            .onChange(of: showingPaywall) { _, presented in
+                if !presented { Task { await subscriptions.refresh() } }
+            }
         }
     }
 

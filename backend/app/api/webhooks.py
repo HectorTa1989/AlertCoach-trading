@@ -1,5 +1,6 @@
 import hmac
 import uuid
+from typing import Any
 
 from fastapi import APIRouter, Header, HTTPException, Request
 from redis.asyncio import Redis
@@ -13,6 +14,15 @@ from app.services.alerts import find_webhook_match, fire_alert
 
 settings = get_settings()
 router = APIRouter(prefix="/webhooks", tags=["webhooks"])
+
+_GRANT_EVENTS = {"INITIAL_PURCHASE", "RENEWAL", "UNCANCELLATION", "PRODUCT_CHANGE"}
+_REVOKE_EVENTS = {"EXPIRATION"}
+
+
+def _event_entitles_pro(event: dict[str, Any]) -> bool:
+    """Accept only events that explicitly mention our configured entitlement."""
+    entitlement_ids = event.get("entitlement_ids") or []
+    return settings.revenuecat_entitlement_id in entitlement_ids
 
 
 async def _check_rate_limit(token: str, request: Request) -> None:
@@ -71,10 +81,18 @@ async def revenuecat_webhook(
     if user is None:
         raise HTTPException(status_code=404, detail="user not found")
     event_type = event.get("type", "")
-    if event_type in {"INITIAL_PURCHASE", "RENEWAL", "UNCANCELLATION", "PRODUCT_CHANGE"}:
+    if event_type in _GRANT_EVENTS and _event_entitles_pro(event):
         user.plan = Plan.PRO
-    elif event_type in {"EXPIRATION"}:
+    elif event_type in _REVOKE_EVENTS and _event_entitles_pro(event):
         user.plan = Plan.FREE
+    elif event_type not in _GRANT_EVENTS | _REVOKE_EVENTS:
+        # CANCELLATION, BILLING_ISSUE, and TRANSFER are not entitlement state
+        # changes by themselves. RevenueCat remains the source of truth.
+        user.revenuecat_id = app_user_id
+        await db.commit()
+        return MessageResponse(status="ignored")
+    elif not _event_entitles_pro(event):
+        return MessageResponse(status="ignored")
     user.revenuecat_id = app_user_id
     await db.commit()
     return MessageResponse(status="processed")

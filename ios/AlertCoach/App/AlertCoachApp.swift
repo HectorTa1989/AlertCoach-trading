@@ -25,7 +25,12 @@ struct AlertCoachApp: App {
                 .environmentObject(repository)
                 .environmentObject(router)
                 .environmentObject(subscriptions)
-                .task { await subscriptions.refresh() }
+                .task {
+                    if Purchases.isConfigured, let userID = session.session?.user.id {
+                        try? await Purchases.shared.logIn(userID)
+                    }
+                    await subscriptions.refresh()
+                }
                 .preferredColorScheme(.dark)
                 .tint(Color(red: 0.961, green: 0.620, blue: 0.043))
                 .onOpenURL { url in

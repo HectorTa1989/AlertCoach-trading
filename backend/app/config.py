@@ -35,7 +35,7 @@ class Settings(BaseSettings):
     apns_use_sandbox: bool = True
 
     revenuecat_webhook_secret: SecretStr | None = None
-    revenuecat_entitlement_id: str = "pro"
+    revenuecat_entitlement_id: str = "alertcoach_pro"
     sentry_dsn: str | None = None
     cors_origins: list[str] = Field(default_factory=list)
     webhook_rate_limit_per_minute: int = 60
@@ -45,7 +45,11 @@ class Settings(BaseSettings):
         if not self.is_production:
             return self
         failures: list[str] = []
-        if self.jwt_secret.get_secret_value() in {"", "change-me-in-production", "replace-with-a-long-random-value"}:
+        if self.jwt_secret.get_secret_value() in {
+            "",
+            "change-me-in-production",
+            "replace-with-a-long-random-value",
+        }:
             failures.append("JWT_SECRET must be set to a unique random value")
         if len(self.jwt_secret.get_secret_value()) < 32:
             failures.append("JWT_SECRET must contain at least 32 characters")

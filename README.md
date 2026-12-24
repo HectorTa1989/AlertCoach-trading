@@ -11,7 +11,7 @@ This monorepo contains:
 
 ## Product behavior
 
-Free accounts can arm up to three manual alerts. Pro (`$6.99/month`, entitlement ID `pro`) unlocks unlimited alerts, TradingView webhooks, alerts that never expire, AI analysis, history, and expectancy statistics. The backend enforces entitlements; client-side locks are only presentation.
+Free accounts can arm up to three manual alerts. Pro (`$6.99/month`, entitlement ID `alertcoach_pro`) unlocks unlimited alerts, TradingView webhooks, alerts that never expire, AI analysis, history, and expectancy statistics. The backend enforces entitlements; client-side locks are only presentation.
 
 An alert transitions through `armed → fired → logged`. Expiry and cancellation are terminal alternatives. Firing uses a row lock plus an atomic status transition, so duplicate TradingView deliveries cannot fire or notify the same alert twice.
 
@@ -129,7 +129,7 @@ REVENUECAT_ANDROID_API_KEY=goog_example
 
 Download the Android `google-services.json` from Firebase and place it at `android/app/google-services.json`. The Google Services plugin activates automatically only when that file exists, keeping credential-free CI builds valid.
 
-Configure Google OAuth with the Android SHA-1/SHA-256 fingerprints and use the web client ID as `GOOGLE_WEB_CLIENT_ID`; the backend must list the same audience in `GOOGLE_CLIENT_IDS`. Configure the RevenueCat offering with a monthly package and entitlement ID `pro`.
+Configure Google OAuth with the Android SHA-1/SHA-256 fingerprints and use the web client ID as `GOOGLE_WEB_CLIENT_ID`; the backend must list the same audience in `GOOGLE_CLIENT_IDS`. Configure the RevenueCat offering with `monthly`, `yearly`, and `lifetime` packages attached to entitlement `alertcoach_pro`.
 
 FCM data payloads must include:
 
@@ -166,7 +166,7 @@ Regenerate the project after changing `project.yml`. In Apple Developer:
 3. Add the bundle ID to `APPLE_CLIENT_IDS`.
 4. Add the iOS OAuth client to `GOOGLE_CLIENT_IDS` and configure its reversed URL scheme.
 
-RevenueCat uses entitlement ID `pro` and displays the configured remote paywall on locked screens. APNs notification data must include `alert_id`; the app presents alert detail directly when the user taps the notification.
+RevenueCat uses entitlement ID `alertcoach_pro` and displays the configured remote paywall on locked screens. APNs notification data must include `alert_id`; the app presents alert detail directly when the user taps the notification.
 
 The checked-in `project.yml` is the source of truth. Generated `.xcodeproj` and `.xcworkspace` directories are ignored so package-resolution and signing changes do not create noisy diffs.
 

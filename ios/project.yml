@@ -8,7 +8,7 @@ settings:
     SWIFT_VERSION: "5.9"
     DEVELOPMENT_TEAM: "A7DMW5P55P"
     CODE_SIGN_STYLE: Automatic
-    API_BASE_URL: "$(API_BASE_URL)"
+    API_BASE_URL: "https://api.alertcoach.app/"
     GOOGLE_IOS_CLIENT_ID: ""
     GOOGLE_REVERSED_CLIENT_ID: ""
   configs:
@@ -41,9 +41,6 @@ targets:
           - CFBundleURLName: app.alertcoach.mobile
             CFBundleURLSchemes:
               - alertcoach
-          - CFBundleURLName: google
-            CFBundleURLSchemes:
-              - $(GOOGLE_REVERSED_CLIENT_ID)
     entitlements:
       path: AlertCoach/Resources/AlertCoach.entitlements
       properties:
@@ -62,7 +59,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: app.alertcoach.mobile
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CURRENT_PROJECT_VERSION: 1
-        MARKETING_VERSION: 1.0.0
+        MARKETING_VERSION: "1.0"
   AlertCoachTests:
     type: bundle.unit-test
     platform: iOS

@@ -32,15 +32,18 @@ struct LoginView: View {
             .signInWithAppleButtonStyle(.white)
             .frame(height: 52)
 
-            Button {
-                signInWithGoogle()
-            } label: {
-                Label("Continue with Google", systemImage: "person.crop.circle")
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 36)
+            if let clientID = Bundle.main.object(forInfoDictionaryKey: "GIDClientID") as? String,
+               !clientID.isEmpty, !clientID.hasPrefix("$(") {
+                Button {
+                    signInWithGoogle()
+                } label: {
+                    Label("Continue with Google", systemImage: "person.crop.circle")
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 36)
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(session.isLoading)
             }
-            .buttonStyle(.borderedProminent)
-            .disabled(session.isLoading)
             if session.isLoading { ProgressView() }
             if let error = session.error { Text(error).font(.footnote).foregroundStyle(.red) }
             Text("By continuing, you agree to use AI output as decision support—not financial advice.")

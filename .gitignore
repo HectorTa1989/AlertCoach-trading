@@ -6,6 +6,9 @@ __pycache__/
 .ruff_cache/
 backend/.coverage
 backend/alertcoach-test.db
+backend/.venv/
+backend/*.egg-info/
+backend/uv.lock
 android/.gradle/
 android/.gradle-bootstrap/
 android/app/build/

@@ -23,6 +23,7 @@ final class SessionManager: ObservableObject {
             try KeychainStore.save(data, account: "session")
             session = value
             try? await Purchases.shared.logIn(response.user.id)
+            await SubscriptionManager.shared.refresh()
             await PushRegistration.registerPendingToken()
         } catch {
             self.error = error.localizedDescription
