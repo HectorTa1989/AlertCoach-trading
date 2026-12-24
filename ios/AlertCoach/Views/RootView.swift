@@ -23,6 +23,8 @@ private struct MainTabView: View {
                 .tabItem { Label("Stats", systemImage: "chart.bar") }
             WebhookView()
                 .tabItem { Label("Webhook", systemImage: "link") }
+            SettingsView()
+                .tabItem { Label("Settings", systemImage: "gearshape") }
         }
         .sheet(
             isPresented: Binding(
